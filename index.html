@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Profit Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow pink-glow"></div>
+        <div class="glow cyan-glow"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>TikTok Seller <span>Profit Calc</span></h1>
+            <p>Tính toán lợi nhuận đơn hàng theo cấu trúc biểu phí chuẩn</p>
+        </header>
+
+        <main class="app-layout">
+            <!-- Left panel: Inputs -->
+            <section class="glass-panel input-section">
+                <h2>Cài đặt đơn hàng</h2>
+
+                <div class="input-group highlight-input">
+                    <label for="price">Giá bán (VNĐ)</label>
+                    <input type="text" id="price" placeholder="Ví dụ: 125,000" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="affiliate">Hoa hồng Affiliate (VNĐ) <span class="optional">(Tuỳ chọn)</span></label>
+                    <input type="text" id="affiliate" placeholder="0" autocomplete="off">
+                </div>
+
+                <button id="toggle-config" class="btn-secondary">⚙️ Cài đặt thuế, phí (Mặc định)</button>
+                
+                <div id="advanced-config" class="collapsible-config collapsed">
+                    <div class="input-row">
+                        <div class="input-group small-input">
+                            <label for="fee-transaction">Phí giao dịch (%)</label>
+                            <input type="number" id="fee-transaction" value="5.0" step="0.1">
+                        </div>
+                        <div class="input-group small-input">
+                            <label for="fee-commission">Phí hoa hồng (%)</label>
+                            <input type="number" id="fee-commission" value="12.5" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-group small-input">
+                            <label for="fee-vat">Thuế GTGT (%)</label>
+                            <input type="number" id="fee-vat" value="1.0" step="0.1">
+                        </div>
+                        <div class="input-group small-input">
+                            <label for="fee-pit">Thuế TNCN (%)</label>
+                            <input type="number" id="fee-pit" value="0.5" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fee-fixed">Phí xử lý đơn hàng (VNĐ / đơn)</label>
+                        <input type="number" id="fee-fixed" value="3000">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="fee-sfr">Phí dịch vụ SFR (VNĐ / đơn)</label>
+                        <input type="number" id="fee-sfr" value="1620">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right panel: Results -->
+            <section class="glass-panel result-section">
+                <div class="result-header">
+                    <h2>Thực nhận dự kiến</h2>
+                    <h1 class="total-receive" id="total-result">0 <span class="currency">VNĐ</span></h1>
+                    <div class="profit-badge" id="profit-margin">Biên lợi nhuận: 0%</div>
+                </div>
+
+                <div class="breakdown">
+                    <h3>Chi tiết khấu trừ</h3>
+                    <ul class="deduction-list">
+                        <li>
+                            <span class="label">Phí giao dịch <span class="percent-badge" id="badge-transaction">5%</span></span>
+                            <span class="value" id="val-transaction">- 0 VNĐ</span>
+                        </li>
+                        <li>
+                            <span class="label">Phí hoa hồng <span class="percent-badge" id="badge-commission">12.5%</span></span>
+                            <span class="value" id="val-commission">- 0 VNĐ</span>
+                        </li>
+                        <li>
+                            <span class="label">Thuế GTGT (VAT) <span class="percent-badge" id="badge-vat">1%</span></span>
+                            <span class="value" id="val-vat">- 0 VNĐ</span>
+                        </li>
+                        <li>
+                            <span class="label">Thuế TNCN (PIT) <span class="percent-badge" id="badge-pit">0.5%</span></span>
+                            <span class="value" id="val-pit">- 0 VNĐ</span>
+                        </li>
+                        <li>
+                            <span class="label">Phí xử lý đơn hàng</span>
+                            <span class="value" id="val-fixed">- 3,000 VNĐ</span>
+                        </li>
+                        <li>
+                            <span class="label">Phí dịch vụ SFR</span>
+                            <span class="value" id="val-sfr">- 1,620 VNĐ</span>
+                        </li>
+                        <li class="optional-fee">
+                            <span class="label">Hoa hồng Affiliate</span>
+                            <span class="value" id="val-affiliate">- 0 VNĐ</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="total-deduction-row">
+                        <span class="label">Tổng các loại phí</span>
+                        <span class="value total-fees" id="val-total-fees">0 VNĐ</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-segment receive-segment" id="bar-receive" style="width: 100%"></div>
+                    <div class="progress-segment fee-segment" id="bar-fees" style="width: 0%"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>Thực nhận</span>
+                    <span>Chi phí</span>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Dữ liệu tính toán dựa trên mức phí tham khảo từ file Excel của bạn.</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
