@@ -110,8 +110,92 @@ header p {
 }
 
 @media (max-width: 768px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+
+    header {
+        margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    header p {
+        font-size: 0.95rem;
+        padding: 0 1rem;
+    }
+
     .app-layout {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .glass-panel {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .input-group {
+        margin-bottom: 1.2rem;
+    }
+
+    input {
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+    }
+
+    .highlight-input input {
+        font-size: 1.3rem;
+    }
+
+    .total-receive {
+        font-size: 2.2rem;
+    }
+
+    .btn-secondary {
+        font-size: 0.9rem;
+        padding: 0.8rem;
+    }
+
+    .deduction-list li {
+        font-size: 0.95rem;
+        padding: 0.7rem 0;
+    }
+
+    .deduction-list li .value {
+        font-size: 1rem;
+    }
+
+    .total-deduction-row {
+        font-size: 1.05rem;
+        padding: 0.8rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .total-receive {
+        font-size: 1.8rem;
+    }
+    
+    .profit-badge {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.7rem;
+    }
+
+    .percent-badge {
+        font-size: 0.7rem;
+        padding: 1px 4px;
     }
 }
 
